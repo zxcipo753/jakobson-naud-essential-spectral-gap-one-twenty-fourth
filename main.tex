@@ -1,0 +1,1146 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[letterpaper,textwidth=6.02in,textheight=8.80in,
+            hcentering,top=1.12in,headheight=14pt,headsep=19pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={Restricted reciprocal moments and spectral gaps for hyperbolic surfaces},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Essential spectral gaps for convex cocompact hyperbolic surfaces},
+  pdfkeywords={resonances, fractal uncertainty principle, Furstenberg sets}
+}
+
+\makeatletter
+\def\ps@paper{%
+  \def\@evenhead{\small\thepage\hfil\textit{Peiwei Wu and Qian Peng}\hfil\phantom{\thepage}}%
+  \def\@oddhead{\small\phantom{\thepage}\hfil\textit{Restricted reciprocal moments and spectral gaps}\hfil\thepage}%
+  \let\@evenfoot\@empty\let\@oddfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.35em}
+\hyphenation{Dyatlov Jakobson Bourgain Fursten-berg framework exploration verification responsibility}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb S^1}
+\newcommand{\Bop}{\mathcal B_\chi}
+\newcommand{\res}{\mathcal R_X}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+
+\title{Restricted reciprocal moments and\\spectral gaps for hyperbolic surfaces}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}}}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\relpenalty=10000 \binoppenalty=10000
+Let \(X\) be a convex cocompact hyperbolic surface with limit set of
+dimension \(2/5<\delta<4/7\). We prove that the high-frequency abscissa
+of its resonances is at most \((7\delta+2)/12\). At \(\delta=1/2\)
+this gives an essential spectral gap of at least \(1/24\) in the
+supremal sense. We bound a fourth moment for sums of reciprocals
+\((a-b)^{-1}\) in which the allowed values of \(b\) may depend
+on \(a\). An exact change of variables turns the level sets into
+lines. We use the planar Furstenberg theorem of Ren and Wang at several
+angular scales and apply the moment estimate to both sides of a
+bipartite graph. This yields a fractal uncertainty principle for the
+hyperbolic boundary operator.
+\end{abstract}
+
+\section{The resonance bound}\label{sec:result}
+
+Let \(X=\Gamma\backslash\mathbb H^2\), where
+\(\Gamma<\mathrm{PSL}_2(\R)\) is torsion-free, non-elementary and
+convex cocompact. Write \(\Lambda\subset\T\) for its limit set and
+\(\delta=\dim_{\mathrm H}\Lambda\). With the nonnegative convention for
+the Laplacian, let \(\res\) be the poles of the meromorphic continuation
+of \((\Delta_X-s(1-s))^{-1}\) from \(\re s>1\). Define
+\begin{equation}\label{eq:edge}
+ a_X=\lim_{T\to\infty}\sup\{\,\re s:s\in\res,\ \abs{\im s}\ge T\,\}.
+\end{equation}
+The supremum is nonincreasing in \(T\). We take \(\sup\varnothing=-\infty\).
+Thus \(a_X\) records the rightmost real parts that persist at arbitrarily
+large heights on a \emph{fixed} surface.
+
+\begin{theorem}\label{thm:edge}
+If \(2/5<\delta<4/7\), then
+\begin{equation}\label{eq:main}
+  a_X\le \frac{7\delta+2}{12},
+  \qquad
+  \delta-a_X\ge \frac{5\delta-2}{12}.
+\end{equation}
+More precisely, for every \(\eps>0\) only finitely many resonances
+satisfy \(\re s>(7\delta+2)/12+\eps\).
+\end{theorem}
+
+At \(\delta=1/2\) the bound is \(a_X\le 11/24\). Hence every gap
+strictly below \(1/24\) holds. Finiteness at the endpoint, including
+on the line \(\re s=11/24\), remains open. The same qualification
+applies to the line \(\re s=(7\delta+2)/12\) throughout the interval.
+
+\subsection{Gap conventions and prior work}
+
+A gap of size \(\beta\) measured from \(1/2\) means that the half-plane
+\(\re s>1/2-\beta\) contains only finitely many poles. Its supremal
+size is \(1/2-a_X\), whereas the supremal gap measured from \(\delta\)
+is \(\delta-a_X\). The two numbers agree at half dimension.
+Jakobson and Naud~\cite[Conjecture~1.1]{JN} conjectured that
+\(a_X=\delta/2\). Their definition by finite half-planes agrees
+with~\eqref{eq:edge} by discreteness and the upper bound on real parts.
+At \(\delta=1/2\) the full Jakobson--Naud gap of \(1/4\) remains open.
+Equality would also require poles with \(\re s>1/4-\eps\) at unbounded
+heights for every \(\eps>0\).
+
+Naud~\cite{Naud} obtained a strip to the left of \(\delta\) for
+\(\delta\le 1/2\) by estimates on transfer operators. Dyatlov and
+Zahl~\cite{DZ} related essential spectral gaps to a fractal uncertainty
+principle and used additive energy to obtain a gap near half dimension.
+Bourgain and Dyatlov~\cite{BD} proved a positive gap measured from
+\(1/2\) for every convex cocompact hyperbolic surface.
+
+In version~2 of their preprint, Cohen and Dyatlov~\cite[Theorem~1.1]{CD}
+obtain every \(\beta<2/5-3\delta/4\) in the \(1/2\) convention.
+Their statement concerns the Selberg zeta function, whose nonreal zeros
+coincide with the nonreal resonances \cite[\S 2]{JN}. On \(2/5<\delta<8/15\) the
+difference between the two bounds is
+\[
+  \frac{4-7\delta}{12}-\left(\frac25-\frac{3\delta}{4}\right)
+       =\frac{5\delta-2}{30}.
+\]
+At \(\delta=1/2\) their essential spectral gap is \(1/40\) with
+arbitrary positive loss, and the difference is \(1/60\).
+
+Cohen and Dyatlov treat a wider class of nonlinear phases. To bound
+additive energy they use a two-ends Furstenberg estimate
+of O'Regan, Wu and Yi~\cite{OWY}, related to the planar work of Wang
+and Wu~\cite{WW}. For the logarithmic phase we can work directly
+with straight lines. We derive the weighted incidence estimate we
+need from the 2023 discretized theorem of Ren and Wang~\cite{RW}.
+The other inputs are Patterson--Sullivan regularity and the spectral
+transfer theorem of Dyatlov and Zahl. No theorem from 2026 is used
+in the proof.
+
+\subsection{The boundary estimate}
+
+For \(w>0\) write \(\Lambda(w)\) for the \(w\)-neighborhood of
+\(\Lambda\) in \(\T\). For a smooth cutoff \(\chi\) supported off the
+diagonal in \(\T\times\T\), put
+\begin{equation}\label{eq:operator}
+  \Bop(h)f(y)=(2\pi h)^{-1/2}
+   \int_{\T}\abs{y-y'}^{2\ii/h}\chi(y,y')f(y')\dd y'.
+\end{equation}
+Here \(\abs{y-y'}\) is chordal distance and the integral uses arclength.
+A closed set is \(d\)-regular if it supports a positive measure \(\mu\)
+such that \(\mu(B(y,t))\asymp t^d\) at every point of the set for
+\(0<t\le 1\). For a convex cocompact group the Patterson--Sullivan
+measure has this property with \(d=\delta\)
+\cite[Theorems~7 and~8]{Sul}, \cite[\S 1.3]{DZ}.
+
+\begin{theorem}\label{thm:fup}
+Let \(\Lambda\subset\T\) be \(d\)-regular, \(2/5<d<4/7\), and put
+\(\beta(d)=(4-7d)/12\). For each \(\eps>0\) there exists
+\(\rho\in(1/2,1)\) such that for all fixed \(C>0\) and \(\chi\) as in
+\eqref{eq:operator},
+\begin{equation}\label{eq:fup}
+ \big\|\ind_{\Lambda(Ch^\rho)}\Bop(h)\ind_{\Lambda(Ch^\rho)}
+ \big\|_{L^2(\T)\to L^2(\T)}
+ \lesssim_{\eps,C,\chi,\Lambda} h^{\beta(d)-\eps},\qquad 0<h\le 1.
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{thm:edge}]
+Take \(d=\delta\) in Theorem~\ref{thm:fup}. Since \(\beta(\delta)>0\),
+\eqref{eq:fup} is the hypothesis of Dyatlov and Zahl
+\cite[Definition~1.1 and Theorem~3]{DZ}. Their conclusion is finiteness
+of poles in \(\im\lambda>-\beta(\delta)+\eps\) for every \(\eps>0\),
+where the spectral parameter satisfies \(s=1/2-\ii\lambda\).
+Thus \(\re s=1/2+\im\lambda\), and \eqref{eq:edge} gives
+\(a_X\le 1/2-\beta(\delta)=(7\delta+2)/12\).
+\end{proof}
+
+\subsection{Where the exponent comes from}
+
+Fix \(2/5<d<4/7\) for the rest of the proof.
+In a real boundary coordinate the relevant phase is \(2\log\abs{x-x'}\).
+On intervals of length \(r\asymp\sqrt h\) its linear terms give the
+reciprocal frequencies \(1/(a-b)\) and \(1/(b-a)\) at the two centers.
+Large values of the two resulting Fourier transforms select a graph
+of pairs \((a,b)\). Its rows can vary freely, even at nearby centers.
+
+Section~\ref{sec:lines} estimates the number of lines determined by
+weighted points with a prescribed number of directions at each point.
+Section~\ref{sec:reciprocal} uses this estimate to bound the fourth
+moment on the selected rows. The moment gives \(r^{3d/2}\) up to small
+losses, and the density in the rescaled intervals costs \(r^{d-1}\).
+The remaining exponent is
+\begin{equation}\label{eq:kappa}
+ \kappa=\frac{5d}{2}-1>0.
+\end{equation}
+Using the graph and its transpose in Section~\ref{sec:graph} gives
+\(r^{\kappa/3}\). Section~\ref{sec:operator} converts this factor to
+\(h^{\kappa/6}\), which adds to the volume exponent \(1/2-d\).
+Section~\ref{sec:limits} explains the loss relative to the conjecture.
+
+Implicit constants may depend on \(d\), the fixed bounded
+sets and the constants in the hypotheses. The notation \(A\lesssim_\eta B\)
+allows dependence on \(\eta>0\). We take \(0<r\le1\) dyadic, use half-open grids and
+write \(N_u(E)\) for the number of mesh \(u\) cells meeting \(E\).
+Changing the mesh by a fixed factor changes the covering numbers by
+at most a fixed factor.
+
+\section{A weighted incidence estimate for lines}\label{sec:lines}
+
+Write \(p=(z,v)\) for a point and \((\theta,e)\) for the line
+\(v=\theta z+e\). We allow repeated point locations, with separate
+labels and weights \(w_p\ge0\). All point locations and slopes
+lie in fixed bounded sets. Write \(W=\sum_p w_p\). A \emph{flag}
+consists of a point label and one of its chosen directions, and has
+weight \(w_p\). We use balls in the maximum norm.
+
+\begin{proposition}\label{prop:incidence}
+Fix a compact interval of slopes. Assume that for every slope \(\theta\)
+in this interval, every \(p_0,e\) and \(r\le k\le \ell\le1\),
+\begin{equation}\label{eq:band}
+ \sum_{\substack{p\in B(p_0,\ell)\\\abs{v-\theta z-e}\le k}}w_p
+    \le C\ell^d k^d .
+\end{equation}
+At each \(p\) choose \(M\ge1\) slopes in distinct mesh \(r\) intervals
+within the given range. Suppose that for \(r\le\ell\le1\) each interval
+of length \(\ell\) meets at most \(C(\ell/r)^d\) chosen intervals
+at \(p\). For
+\[
+ \mathcal U=\{(\theta,v-\theta z):\theta\text{ chosen at }p\}
+\]
+and every \(\eta>0\) we have
+\begin{equation}\label{eq:incidence}
+  N_r(\mathcal U)\gtrsim_\eta r^{-d+\eta} W M^{3/2}.
+\end{equation}
+\end{proposition}
+
+The angular hypothesis is an absolute counting bound. When
+\(M\ll r^{-d}\), it permits all the slopes at a point to lie in a
+short interval. We first treat directions with a bound on the
+\emph{fraction} in each interval. We then partition the angular
+scales so that this stronger hypothesis is available on each piece,
+with a possibly different exponent.
+
+\subsection{The normalized direction estimate}
+
+We use the following convention along sequences of meshes \(u\to0\).
+A positive factor \(u^{o(1)}\) has logarithm \(o(\log(1/u))\).
+For instance, \(A\ge B u^{o(1)}\) means \(A\ge B u^\tau\) eventually
+for each fixed \(\tau>0\). All such estimates for
+families are uniform over their members.
+
+Here is the form of Ren and Wang~\cite[Theorem~4.1]{RW} we use.
+Let the nonempty family \(\mathcal P\) of mesh \(u\) squares in a
+bounded box have fraction at most \(u^{-o(1)}\ell^{2d}\) in each ball
+of radius \(u\le\ell\le1\). Give each square \(m\) incident dyadic
+\(u\)-tubes, at most a fraction \(u^{-o(1)}\ell^s\) of them in each
+slope interval of length \(\ell\), where \(0<s\le d\). Then the union
+of the tube families has cardinality at least
+\begin{equation}\label{eq:RW}
+ m\,u^{-\min\{2d,(s+2d)/2,1\}+o(1)}
+      =m\,u^{-d-s/2+o(1)} .
+\end{equation}
+Indeed \(s\le d\) and \(3d/2<1\). For each fixed loss in their
+conclusion, the allowed power losses in the two hypotheses dominate
+the subpower factors for small \(u\). A tube here consists of the
+lines whose parameters lie in one mesh square, viewed as a union in
+the point plane. The slope condition implies the requisite condition
+on parameter squares by projection. A fixed affine change of the
+two coordinate scales and a translation put the box and slopes in
+the ranges of that theorem. This costs bounded covering factors.
+An actual incidence survives rounding the point and line to their
+respective squares.
+
+\begin{lemma}\label{lem:weighted}
+Suppose \(\sum_{p\in B(p_0,\ell)}w_p\le K\ell^{2d}\) for
+\(u\le\ell\le1\), with \(K>0\). At each point choose lines through it
+in distinct mesh \(u\) slope intervals. Suppose the positive degrees differ
+by factors \(u^{-o(1)}\) at most, and the slope fractions obey the
+bound above for a fixed \(0<s\le d\). Then
+\begin{equation}\label{eq:weighted}
+  N_u(\mathcal U)\ge (W/K)\,u^{-d-3s/2+o(1)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We may assume \(W>0\). Divide weights by \(K\) and a fixed constant
+so that the ball bound has constant one and the new total mass, denoted
+again by \(W\), is at most one. We first make the total mass comparable
+to one without losing the ball bound by more than a logarithm.
+
+Take \(\lceil1/W\rceil\) independent copies of the configuration,
+each translated by a uniform vector in the unit square, with its lines
+translated by the same vector. For a fixed dyadic square of side
+\(\ell\), each copy contributes at most \(C\ell^{2d}\) and the
+expected total is \(O(\ell^2)\). For independent \(0\le Z_j\le1\),
+\[
+ \Pr\left(\sum_j Z_j>L\right)
+ \le \exp\left(-L+(\mathrm e-1)\sum_j\mathbb E Z_j\right),
+\]
+by \(e^t\le 1+(\mathrm e-1)t\) on \([0,1]\). Apply this with
+contributions divided by \(C\ell^{2d}\). The sum of their means is
+bounded. A union bound over \(O(u^{-2})\) dyadic squares at all
+scales from \(u\) to one gives a realization with mass
+\(O(\log(2/u)\ell^{2d})\) in each square.
+
+Normalize the resulting mass to a probability and sample
+\(\lceil u^{-2d}\rceil\) independent labels. The same inequality
+for indicator variables, with \(L=C'\log(2/u)(\ell/u)^{2d}\), bounds
+all square counts simultaneously by \(L\) for a suitable realization.
+Keep one label in each occupied mesh square. This loses at most
+\(O(\log(2/u))\) in cardinality. Bounded dyadic covers now give the
+point hypothesis of~\eqref{eq:RW}. Keep the lines of each retained
+label, merging boundedly many directions per slope interval if the
+grid changes. The slope bound at \(\ell=u\) gives a minimum degree
+\(m\ge u^{-s+o(1)}\). Trim to \(m\) evenly spaced ranks in increasing
+slope order. Among \(D\ge m\) directions, a run of \(q\) consecutive
+ranks retains at most \(mq/D+2\) of them. Since
+\(2/m\le u^{-o(1)}\ell^s\), the slope bound persists.
+
+A translation by \((a,b)\) acts on parameters by
+\((\theta,e)\mapsto(\theta,e+b-a\theta)\). Its Lipschitz constant is
+bounded uniformly, so all copies together use at most
+\(O(W^{-1}N_u(\mathcal U))\) cells of parameters. Comparing with
+\eqref{eq:RW} and restoring the weight scale proves the lemma.
+\end{proof}
+
+\subsection{A common profile for the direction trees}\label{sec:trees}
+
+Suppose that \eqref{eq:incidence} fails with a fixed power loss along
+a sequence \(r=2^{-n}\to0\). It suffices to consider such sequences,
+since the conditions give bounded \(W,M\) for \(r\) bounded below.
+We may assume \(W>0\). At each point retain a unit dyadic slope
+interval containing the largest number of chosen intervals. There
+are boundedly many possible roots, so we retain \(\gtrsim M\) leaves
+at each point. The depth \(j\) nodes are the occupied intervals of
+length \(2^{-j}\) inside that root. Unless otherwise stated, a depth
+\(tn\) is rounded down.
+
+We will pass to subfamilies of flags several times. The following
+pruning rule makes the weight losses explicit. Given a selection of
+fraction \(f>0\) of the total flag weight, work from the leaves to the
+roots. At a node with \(m_0\) original leaves discard all remaining
+leaves there if their number is less than
+\[
+                 \frac{f}{2(n+1)}\,m_0 .
+\]
+At each depth the cost is at most \(f/(2(n+1))\) times the original
+total flag weight, by summing \(w_p m_0\) over nodes. At least half
+the selected weight survives. Every node that still has leaves at the
+end retains the stated fraction of its original count, since a later
+deletion at an ancestor would remove that entire node.
+
+\begin{lemma}\label{lem:profile}
+After retaining at least \(r^{o(1)}W\) point mass and passing to a
+subsequence, there is a nondecreasing \(1\)-Lipschitz function
+\(H:[0,1]\to\R\) with \(H(0)=0\) such that
+\begin{align}
+ M&=r^{-H(1)+o(1)},\qquad H(1)-H(a)\le d(1-a), \label{eq:suffix}\\
+ \#\{\text{descendants at depth }bn\}
+   &=r^{-[H(b)-H(a)]+o(1)}\quad(0\le a\le b\le1) . \label{eq:tree}
+\end{align}
+The count in \eqref{eq:tree} holds uniformly for every surviving node
+at depth \(an\). For trees stopped at any depth \(bn\), selection of
+a fraction \(r^{o(1)}\) of the terminal flag weight followed by the
+pruning rule preserves \eqref{eq:tree} through that depth and costs
+at most a subpower factor of point mass.
+\end{lemma}
+
+\begin{proof}
+For each flag record the integer parts of the base-two logarithms of
+the leaf counts of its ancestors at depths spaced by
+\(\lceil\sqrt n\rceil\), including \(0,n\). There are at most
+\((n+1)^{O(\sqrt n)}=2^{o(n)}\) records. Choose one carrying a fraction
+\(f=2^{-o(n)}\) of the flag weight and prune. The total surviving
+point mass is at least \(r^{o(1)}W\), since no point has more than
+\(M\) leaves.
+
+At each recorded depth the remaining leaf counts differ by at most
+a factor \(2^{o(n)}\). Between two consecutive recorded depths, each
+surviving parent has at most \(2^{\lceil\sqrt n\rceil}\) surviving
+children at the next recorded depth. Their leaf counts are comparable
+up to \(2^{o(n)}\), so along any surviving path the two recorded counts
+also differ by at most \(2^{o(n)}\). Interpolation by monotonicity
+gives uniform comparability at every depth.
+
+Along one surviving path write \(m_j\) for its leaf count at depth
+\(j\), and set \(H_n(j/n)=n^{-1}\log_2(m_0/m_j)\). The number of
+descendants at a later depth is the ratio of the corresponding leaf
+counts up to \(2^{o(n)}\), by partitioning the leaves there. This
+ratio is at most \(2^{(b-a)n+o(n)}\). The linearly interpolated
+\(H_n\) are nondecreasing with increments at most \(b-a+o(1)\).
+A diagonal subsequence on rational depths thus converges uniformly
+to a function \(H\) as claimed. The root counts are \(M2^{o(n)}\).
+The angular hypothesis at depth \(an\) bounds the leaf count by
+\(O(2^{dn(1-a)})\), giving \eqref{eq:suffix}.
+
+For a stopped tree use its depth \(bn\) nodes as leaves. Pruning a
+subpower fraction changes each surviving ancestor's leaf count by
+at most a subpower factor. Taking ratios proves the last assertion,
+including the mass bound by comparability of the root counts.
+\end{proof}
+
+We only know the upper bound in \eqref{eq:suffix} for increments
+ending at \(1\). To obtain useful intermediate blocks, fix \(J\ge1\)
+and \(\gamma=d/J\). For \(j=0,\ldots,J\) minimize \(H(t)-j\gamma t\)
+on \([0,1]\), choosing \(0\) and \(1\) at the two ends. These choices
+are valid by monotonicity and \eqref{eq:suffix}. Adding the minimizing
+inequalities for two different slopes shows that the minimizers are
+nondecreasing. Skip repeated endpoints. For a nonempty interval
+\([a,b]\) between successive distinct values, let \(s=j\gamma\)
+where \(j\) is the last index at \(a\). Minimality at \(a\) for \(s\)
+and at \(b\) for \(s+\gamma\) gives
+\begin{equation}\label{eq:block}
+ \begin{aligned}
+ H(t)-H(a)&\ge s(t-a) &&(a\le t\le b),\\
+ H(b)-H(a)&\le (s+\gamma)(b-a).
+ \end{aligned}
+\end{equation}
+Only the initial block can have \(s=0\).
+
+\subsection{Induction over the blocks}\label{sec:induction}
+
+For a block endpoint \(b\) let \(L(b)=3\gamma b/2\). We claim that
+at resolution \(r^b\) the line count satisfies
+\begin{equation}\label{eq:induction}
+ N_{r^b}(\mathcal U)\ge
+ W r^{-bd-3H(b)/2+L(b)+o(1)}.
+\end{equation}
+We use \(r^t\) for \(2^{-\lfloor tn\rfloor}\) when specifying a mesh.
+The claim is for \emph{any} sequence of bounded weighted configurations
+with \eqref{eq:band} down to \(r^b\) and direction trees satisfying
+\eqref{eq:tree} through \(b\), with one representative slope per
+terminal interval. Here \(W\) refers to the current configuration.
+In particular the original angular counting hypothesis need not
+hold for these shorter trees. This formulation permits localization
+and the last assertion of Lemma~\ref{lem:profile}. Estimates are uniform
+in the following sense. A failure by a fixed power for a sequence of
+individual configurations, even if chosen from larger families, would
+contradict the claim for that sequence.
+
+For a block \([a,b]\), each occupied interval at \(an\) carries
+\(r^{-[H(b)-H(a)]+o(1)}\) terminal directions. After rescaling it to
+unit size, any interval of relative length \(r^{t-a}\), \(a\le t\le b\),
+meets boundedly many nodes at \(tn\). By \eqref{eq:tree} its fraction
+of the terminal directions is at most
+\begin{equation}\label{eq:relative}
+ r^{H(t)-H(a)+o(1)}\le r^{s(t-a)+o(1)} .
+\end{equation}
+This gives the normalized slope condition at every relative scale.
+The endpoints are fixed, so a subpower factor in \(r\) is also one
+in \(r^{b-a}\).
+
+For the first block, \(a=0\). If \(s>0\), setting \(k=\ell\)
+in~\eqref{eq:band} gives the ball hypothesis of
+Lemma~\ref{lem:weighted}, by covering the bounded range of
+\(v-\theta z\) on the ball by a bounded number of intervals of length
+\(\ell\). We obtain at least \(W r^{-bd-3sb/2+o(1)}\) cells.
+If \(s=0\), keep just one flag per point. In any output cell the
+corresponding points lie in a band of width \(O(r^b)\) about a line
+with a single representative slope, since \(z\) is bounded.
+Equation~\eqref{eq:band} at \(\ell=1\), with a bounded cover of
+the point box, gives at most \(O(r^{bd})\) weight there. Either bound
+implies \eqref{eq:induction} since \(H(b)\le(s+\gamma)b\).
+
+Now suppose \(a>0\) and the claim holds at \(a\). Set
+\[
+ R=r^a,\qquad S=r^b/R,\qquad M_0=r^{-H(a)},\qquad
+ K=R^d M_0^{-1/2}r^{-L(a)-\xi}
+\]
+with \(\xi>0\) fixed for now. At depth \(an\) choose a \emph{single}
+slope \(\theta_I\) in each occupied interval \(I\), common to all
+points using \(I\) and in the allowed range. Call \((p,I)\) a prefix
+flag. Group the prefix flags into cells \(D=(I,J')\), where \(J'\)
+is the mesh \(R\) interval containing \(v-\theta_I z\).
+Writing \(b_D\) for its left endpoint, use the coordinates
+\begin{equation}\label{eq:strip}
+  p_D=\big(z,(v-\theta_I z-b_D)/R\big).
+\end{equation}
+Each prefix flag contributes \(w_p\) once to its cell. Denote this
+measure in the new coordinates by \(\mu_D\).
+Call a prefix flag bad if for some dyadic \(S\le\ell\le1\),
+\begin{equation}\label{eq:bad}
+     \mu_D(B(p_D,\ell))>K\ell^{2d}.
+\end{equation}
+
+\begin{lemma}\label{lem:crowding}
+The bad flags carry a fraction \(o(1)\) of the prefix flag weight.
+\end{lemma}
+
+\begin{proof}
+Otherwise, pass to a subsequence with a fixed positive bad fraction.
+One radius \(\ell\) witnesses \eqref{eq:bad} for a fraction
+\(r^{o(1)}\) of all prefix weight since there are \(O(n)\) choices.
+Partition the original point plane into squares of side \(\ell\).
+If \(q_D\in B(p_D,\ell)\) in the same cell, then
+\[
+  \abs{z_q-z_p}\le\ell,\qquad
+  \abs{(v_q-\theta_I z_q)-(v_p-\theta_I z_p)}\le R\ell.
+\]
+Thus \(\abs{v_q-v_p}\lesssim\ell\). Enlarge each square by a fixed
+factor so that all neighbors of every witness in it lie in the
+enlargement. By bounded overlap, some square contains witness weight
+at least \(r^{o(1)}\) times the full prefix weight in its enlargement.
+Let \(W_*\) be the point mass of that enlargement, whose prefix weight
+is \(W_* M_0 r^{o(1)}\).
+
+In the enlargement use the isotropic change
+\begin{equation}\label{eq:isotropic}
+  (z,v)\longmapsto ((z-z_*)/\ell,(v-v_*)/\ell),
+  \qquad w_p\longmapsto w_p/\ell^{2d},
+\end{equation}
+where \((z_*,v_*)\) is the center. The band bound holds down to mesh
+\(R\) in this box. Indeed a ball and band of sizes \(t,k\) there
+pull back to sizes \(\ell t,\ell k\), and
+\(\ell k\ge\ell R\ge SR\). Select the witnessed prefix flags in the
+inner square and prune as in Lemma~\ref{lem:profile}. Apply the claim
+at \(a\) to these localized flags. The number of occupied parameter
+cells of side \(R\) in the new coordinates is at least
+\begin{equation}\label{eq:lower-crowd}
+  \frac{W_*}{\ell^{2d}}\,R^{-d}M_0^{3/2}r^{L(a)+o(1)} .
+\end{equation}
+
+Choose one surviving witness per such output cell. All its neighbors
+in \eqref{eq:bad} have exactly the same slope \(\theta_I\). Under
+\eqref{eq:isotropic} the intercept becomes
+\((v-\theta_I z-v_*+\theta_I z_*)/\ell\), so neighboring intercepts
+differ from the witness by at most \(R\). Consequently a bounded
+neighborhood of each output cell contains more than \(K\ell^{2d}\)
+in \emph{original} flag weight. Count all the neighbors in the
+enlargement, including those removed by pruning. Each flag can be
+charged to only boundedly many of the chosen cells, giving the upper
+bound
+\[
+                  \frac{W_* M_0}{K\ell^{2d}}\,r^{o(1)} .
+\]
+Dividing by \eqref{eq:lower-crowd} gives \(r^{\xi+o(1)}\), a
+contradiction.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:incidence}]
+Discard the bad prefix flags, retaining \emph{all} terminal directions
+of every remaining one. In each cell \(D\) the remaining measure in
+\eqref{eq:strip} has mass \(O(Kt^{2d})\) in every ball of radius
+\(S\le t\le1\). Center a doubled ball at a remaining point and
+round up to a dyadic radius. Near radius one first cover by a bounded
+number of smaller balls. The line parameters in these coordinates are
+\[
+       \left(\frac{\theta-\theta_I}{R},
+             \frac{v-\theta z-b_D}{R}\right).
+\]
+They lie in a bounded box. By \eqref{eq:relative}, with \(s>0\),
+Lemma~\ref{lem:weighted} at mesh \(S\) gives at least
+\((W_D/K) S^{-d-3s/2+o(1)}\) cells, where \(W_D\) is the retained
+mass in \(D\). The error is uniform since a violating sequence of
+cells would violate the lemma.
+
+A mesh \(RS\) output meets only boundedly many parent cells.
+Indeed, its slope determines \(I\) up to bounded ambiguity, and
+\(\abs{(v-\theta_I z)-(v-\theta z)}\lesssim R\). Since
+\(\sum_D W_D=W M_0 r^{o(1)}\), summation gives
+\begin{align*}
+ N_{RS}(\mathcal U)
+ &\ge \frac{W M_0}{K}\,S^{-d-3s/2}r^{o(1)}\\
+ &= W R^{-d}M_0^{3/2}S^{-d-3s/2} r^{L(a)+\xi+o(1)}\\
+ &\ge W r^{-bd-3H(b)/2+L(b)+\xi+o(1)}
+\end{align*}
+by \eqref{eq:block}. As \(\xi>0\) is arbitrary, this proves
+\eqref{eq:induction} at \(b\) in logarithmic exponents. The number
+of blocks is fixed. At \(b=1\), Lemma~\ref{lem:profile} recovers
+\(M\) and the original mass up to subpower factors. Choosing \(J\)
+so that \(3\gamma/2<\eta\) contradicts the assumed failure of
+\eqref{eq:incidence}.
+\end{proof}
+
+The two changes of scale have different purposes. The strip map
+\eqref{eq:strip} keeps \(z\) unchanged so that a variation \(R\) in
+slope remains visible after the transverse dilation. The isotropic
+map \eqref{eq:isotropic} keeps slopes unchanged and tests only the
+coarser line count inside the original point box.
+
+\section{Reciprocal sums with a varying summation set}\label{sec:reciprocal}
+
+Let \(A,B\) be finite \(r\)-separated subsets of disjoint bounded
+intervals \(I_A,I_B\). Write \(\sigma=\operatorname{dist}(I_A,I_B)>0\)
+and assume their lengths are at most \(\min(1,\sigma/100)\).
+Give \(A,B\) probability measures \(\mu_A,\mu_B\) with point weights
+\(w_a,w_b\lesssim r^d\). For \(E=A,B\) and intervals \(I\) of
+length \(\ell\) we assume
+\begin{equation}\label{eq:cover}
+ N_k(E\cap I)\lesssim(\ell/k)^d,\qquad r\le k\le\ell\le1 .
+\end{equation}
+In particular \(\mu_E(I)\lesssim\ell^d\) for \(r\le\ell\le1\).
+All constants in this section may depend on the two fixed intervals.
+
+For a pin \(a\in A\) put
+\[
+ \phi_a(b)=\frac1{a-b},\qquad F_a(b,c)=\phi_a(b)+\phi_a(c).
+\]
+Fix \(Y\subset B\) and a graph \(H\subset A\times Y\). Denote its
+rows by \(H_a\) and write
+\[
+ y=\mu_B(Y),\quad q_a=\mu_B(H_a),\quad
+ p=\int q_a\dd\mu_A(a),\quad Q=\int q_a^2\dd\mu_A(a).
+\]
+
+\begin{proposition}[Restricted reciprocal energy]\label{prop:energy}
+For fixed \(C_0>0\) and every \(\eta>0\),
+\begin{equation}\label{eq:energy}
+ \mathcal E(H):=
+ \int \int_{H_a^4}
+ \ind_{\{\abs{F_a(b,c)-F_a(b',c')}\le C_0r\}}
+ \dd\mu_B^{\otimes4}\dd\mu_A(a)
+ \ \lesssim_\eta\ r^{3d/2-\eta}\sqrt{yQ}.
+\end{equation}
+\end{proposition}
+
+The two factors under the square root play different roles. The mass
+\(y\) controls the supply of pairs in the plane, while \(Q\) counts
+pairs actually selected at the same pin. We make no assumption on
+the intersection of \(H_a\) and \(H_{a'}\) when \(a,a'\) are close.
+
+\subsection{Separation and the line coordinates}
+
+If \(p=0\), then \(q_a=0\) almost everywhere and \eqref{eq:energy}
+is immediate. Henceforth \(p,y,Q>0\). For fixed \(a\), the two
+reciprocals have the same sign, and \(\abs{F_a}\) is bounded above
+and away from zero. We may therefore use the uniformly bi-Lipschitz
+change of output variable
+\begin{equation}\label{eq:harmonic}
+  m=m_a(b,c)=a-\frac{2}{F_a(b,c)}
+   =v_0+\frac{(b-c)^2}{4(a-v_0)},\qquad v_0=\frac{b+c}{2}.
+\end{equation}
+It suffices to bound the average sum of squares of the masses in
+mesh \(r\) bins of \(m\). Indeed a near equality in \eqref{eq:energy}
+involves only boundedly many neighboring bins, and twice a product
+is at most the sum of the squares.
+
+Separate the pairs with \(\abs{b-c}<r\) and split the rest into
+dyadic pieces \(D\le\abs{b-c}<2D\), \(r\le D\le1\).
+Cauchy--Schwarz in this decomposition costs \(O(\log(2/r))\).
+On the first piece both entries are within \(O(r)\) of \(m\), so each
+bin has mass \(O(r^{2d})\). The sum of its bin masses is at most
+\(q_a^2\). After averaging, the contribution before the logarithm is
+\(O(r^{2d}Q)\), which suffices since \(Q\le y^2\le y\).
+
+Fix \(D\) for the rest of the proof. Divide \(v_0\) into intervals
+of length \(D\) with centers \(o\). We call each such interval a
+patch. Since \(\abs{m-v_0}\lesssim D^2\), any enlarged \(m\)-bin of
+width \(O(r)\) involves only boundedly many patches. Within a patch set
+\begin{equation}\label{eq:parameters}
+ \begin{aligned}
+ v&=v_0-o,& z&=\frac{(b-o)(c-o)}D,\\
+ \theta&=\frac{D}{a+m-2o},&
+ e&=\frac{(a-o)(m-o)}{a+m-2o}.
+ \end{aligned}
+\end{equation}
+Expanding \((a-v_0)(m-v_0)=(b-c)^2/4\) gives
+\begin{equation}\label{eq:exactline}
+                (a+m-2o)v=Dz+(a-o)(m-o),\qquad v=\theta z+e .
+\end{equation}
+
+\begin{lemma}\label{lem:coordinates}
+In each patch the points \((z,v)\) of the ordered pairs, with weights
+\(w_bw_c\), obey \eqref{eq:band} uniformly in \(D\) for all
+\(\abs{\theta}\le 1/8\). This slope range contains the slopes
+in~\eqref{eq:parameters}.
+\end{lemma}
+
+\begin{proof}
+We have \(\abs v\le D/2\), \(\abs{b-o},\abs{c-o}\le3D/2\) and
+\(D\le\sigma/100\). Consequently \(\abs{a+m-2o}\ge\sigma/2\) and
+\(\abs{\theta}\le 2D/\sigma\). On either ordering of \(b,c\) the pair
+map is uniformly bi-Lipschitz. For the inverse use
+\[
+ \frac{\abs{b-c}}2=\sqrt{v^2-Dz}\asymp D .
+\]
+For two points the difference of the radicands is
+\(O(D(\abs{\Delta v}+\abs{\Delta z}))\), and the sum of the square
+roots is at least \(D\). The forward bound follows from the sizes
+of \(b-o,c-o\).
+
+A ball of radius \(\ell\) therefore confines \(c\) to an interval
+of length \(O(\ell)\) on each ordering. At fixed \(c,\theta\),
+\[
+  \partial_b(v-\theta z)=\frac12-\theta\,\frac{c-o}{D}
+        \ge\frac{5}{16}.
+\]
+The band condition confines \(b\) to length \(O(k)\). The two
+interval mass bounds prove \eqref{eq:band}, summing the orderings.
+\end{proof}
+
+\subsection{Grouping the pins}
+
+Partition \(A\) into intervals \(I_i\) of length \(r/D\), retaining
+one \(a_i\in A\cap I_i\) in each occupied interval. We will use
+\(\mu_A(I_i)\lesssim(r/D)^d\). For a fixed pair, \eqref{eq:harmonic}
+and \eqref{eq:parameters} give
+\begin{equation}\label{eq:pin}
+ \partial_a m=-\frac{(b-c)^2}{4(a-v_0)^2},\qquad
+ \frac{\mathrm d\theta}{\mathrm da}
+       =-\frac{D(1+\partial_a m)}{(a+m-2o)^2}.
+\end{equation}
+Thus \(\abs{\partial_a m}\lesssim D^2\) and
+\(\abs{\mathrm d\theta/\mathrm da}\asymp D\), since
+\(1+\partial_a m\) is bounded away from zero. Replacing \(a\)
+by \(a_i\) moves \(m\) by \(O(rD)\).
+
+For a fixed pair the inverse image of a slope interval of length
+\(\ell\ge r\) has length \(O(\ell/D)\). By \eqref{eq:cover} at
+mesh \(r/D\), the number of representatives there is
+\(O((\ell/r)^d)\). For lengths exceeding one, cover the fixed pin
+interval instead. In particular the mesh \(r\) slope intervals
+have bounded repetition. In the other direction, fixing \(a_i\)
+and a bin of width \(O(r)\) for \(m\) determines only boundedly many
+mesh \(r\) cells of \((\theta,e)\) per patch. This follows from the
+bounded \(m\)-derivatives in \eqref{eq:parameters}, with \(a_i\) held
+fixed, and the patch count after \eqref{eq:harmonic} is bounded too.
+
+\subsection{Counting the bins of large mass}\label{sec:bins}
+
+Let \(J_j\) be mesh \(r\) output intervals. Write \(h_{aj}\) for
+the \(\mu_B^{\otimes2}\)-mass of pairs in \(H_a^2\) in the fixed
+\(D\)-piece with \(m_a\in J_j\). Define \(g_{ij}\) using \emph{all}
+pairs in \(Y^2\) in the same piece with \(m_{a_i}\) in a fixed
+\(O(r)\) enlargement of \(J_j\). Take the enlargement large enough
+that \(h_{aj}\le g_{ij}\) whenever \(a\in I_i\). For a dyadic
+\(G>0\) let
+\begin{equation}\label{eq:Z}
+ U=\{(i,j):G\le g_{ij}<2G\},\qquad
+ Z=(r/D)^d\sum_{(i,j)\in U}g_{ij}\asymp(r/D)^d G\abs U .
+\end{equation}
+
+\begin{lemma}\label{lem:heavy}
+For every nonempty such level and \(\eta>0\),
+\begin{equation}\label{eq:heavy}
+  \abs U\gtrsim_\eta r^{-3d/2+\eta}(D/r)^d Z^{3/2}y^{-1/2},
+  \qquad G\sqrt Z\lesssim_\eta r^{3d/2-\eta}\sqrt y .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use a point \((z,v)\) of weight \(w_bw_c\) for each available pair.
+Each occurrence of that pair in a cell of \(U\) supplies the direction
+at \(a_i\). At a fixed pair only boundedly many \(i\)'s give the same
+mesh direction, and for fixed \(i\) only boundedly many enlarged
+bins contain its output. Keeping one occurrence per mesh direction
+leaves flag weight comparable to \((D/r)^d Z\).
+
+There are \(O(r^{-1})\) possible directions per pair. Choose a common
+dyadic degree range \([M,2M)\), losing \(O(\log(2/r))\), and keep
+exactly \(M\) flags per retained point. With \(W'\) the retained point
+mass we have
+\[
+ W'M\gtrsim\frac{(D/r)^d Z}{\log(2/r)},\qquad
+ W'\le \sum_{b\in Y} w_b\mu_B([b-2D,b+2D])\lesssim yD^d .
+\]
+It follows that \(M\gtrsim Z/(yr^d\log(2/r))\).
+
+Apply Proposition~\ref{prop:incidence} on each patch with loss
+\(\eta/2\), using Lemma~\ref{lem:coordinates} and \eqref{eq:pin}.
+Summing the resulting line counts costs bounded multiplicity per
+\((i,j)\) by the preceding subsection. Consequently
+\[
+ \abs U\gtrsim_\eta r^{-d+\eta/2}(W'M)M^{1/2}
+ \gtrsim_\eta
+ \frac{r^{-3d/2+\eta/2}(D/r)^d Z^{3/2}}{\sqrt y\,\log(2/r)^{3/2}} .
+\]
+Absorb the logarithm and use \eqref{eq:Z}, with \(Z>0\), to obtain
+both statements of \eqref{eq:heavy}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:energy}]
+For a fixed level the average selected pair mass is bounded by \(Q\)
+since the \(J_j\) are disjoint. It is also bounded by
+\(\sum_U\mu_A(I_i)g_{ij}\lesssim Z\). The latter estimate uses only
+the upper bound on the pin group masses. In particular \(Z\) may
+exceed \(Q\). Since \(h_{aj}\le2G\) on this level, its contribution
+to the average square sum is
+\[
+ \sum_{(i,j)\in U}\int_{I_i} h_{aj}^2\dd\mu_A(a)
+ \lesssim G\min(Q,Z)
+ \lesssim \min\{GQ,P^2/G\},\qquad
+ P=C_\eta r^{3d/2-\eta}\sqrt y ,
+\]
+by \eqref{eq:heavy}. Sum \(GQ\) over dyadic \(G\le P/\sqrt Q\)
+and \(P^2/G\) over the larger levels. Both geometric sums are
+\(O(P\sqrt Q)\), without a lower cutoff on positive weights.
+Using a smaller initial loss absorbs the sum over \(D\) and the
+Cauchy--Schwarz logarithm. The near-diagonal estimate then finishes
+\eqref{eq:energy}.
+\end{proof}
+
+\section{A fourth moment on the graph and its transpose}\label{sec:graph}
+
+For each \(a\in A\) let \(\nu_a\) be a probability measure supported
+in a fixed bounded interval, with Lebesgue density at most
+\(C r^{d-1}\). Let \(\norm{f_a}_{L^2(\nu_a)}\le1\) and set
+\begin{equation}\label{eq:transforms}
+ P_{ab}=\left|\int e^{\ii c_0\phi_a(b)u/r}f_a(u)\dd\nu_a(u)\right|,
+ \qquad 0<c_*\le\abs{c_0}\le C_* .
+\end{equation}
+Define \(P'_{ba}\) by interchanging \(A,B\) and using an independent
+family \(\nu'_b,f'_b\) satisfying the same conditions. The frequency
+factor \(c_0\) is real and common to the integrals. Both transforms
+are in \([0,1]\) by Cauchy--Schwarz.
+
+\begin{lemma}[Restricted reciprocal moment]\label{lem:graph}
+Let \(X_0\subset A\), \(Y\subset B\) and \(H\subset X_0\times Y\).
+Write \(x=\mu_A(X_0)\), \(y=\mu_B(Y)\) and
+\(p=(\mu_A\otimes\mu_B)(H)\). Suppose
+\begin{equation}\label{eq:thresholds}
+ 0\le\lambda,\lambda'\le1,\qquad
+ P_{ab}\ge\lambda,\quad P'_{ba}\ge\lambda'
+ \quad\text{for every }(a,b)\in H .
+\end{equation}
+Then for every \(\eta>0\), with \(\kappa=5d/2-1\),
+\begin{equation}\label{eq:graph}
+ \lambda\lambda' p\le (\lambda\lambda')^{2/3}p
+          \lesssim_\eta r^{\kappa/3-\eta}\sqrt{xy}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If \(p=0\), \(\lambda=0\) or \(\lambda'=0\), both expressions on the
+left of \eqref{eq:graph} vanish. We may therefore assume
+\(p,\lambda,\lambda'>0\). In particular \(x,y,Q\) and
+\(V=\int q_a^4\dd\mu_A(a)\) are positive, where \(q_a,Q\) are as
+in Section~\ref{sec:reciprocal}.
+
+For each row choose \(\abs{\alpha_{ab}}=1\) to align the complex
+integrals in~\eqref{eq:transforms} and put
+\[
+   S_a(u)=\sum_{b\in H_a} w_b\alpha_{ab}
+                      e^{\ii c_0\phi_a(b)u/r}.
+\]
+By the threshold assumption and Cauchy--Schwarz,
+\[
+ \lambda q_a\le \int_{H_a} P_{ab}\dd\mu_B(b)
+ =\left|\int S_a f_a\dd\nu_a\right|
+ \le\norm{S_a}_{L^2(\nu_a)}\le\norm{S_a}_{L^4(\nu_a)} .
+\]
+The last step uses \(\nu_a(\R)=1\). Take an integrable nonnegative
+function \(g\) with compactly supported Fourier transform and
+\(g\ge1\) on the common support interval. For example, a suitable
+multiple of \((\sin(\alpha u)/(\alpha u))^2\) works for small fixed
+\(\alpha>0\), with the continuous value at zero. Hence
+\[
+   \lambda^4 q_a^4
+         \lesssim r^{d-1}\int_{\R} g(u)\abs{S_a(u)}^4\dd u .
+\]
+In the expansion of the integral, the Fourier support of \(g\) forces
+\(\abs{F_a(b,c)-F_a(b',c')}\le C_0r\), with \(C_0\) uniform since
+\(\abs{c_0}\ge c_*\). Bound the surviving values of \(\widehat g\) by
+\(\norm g_1\) and the phases by one. Average over \(a\) and apply
+Proposition~\ref{prop:energy} to obtain
+\begin{equation}\label{eq:fourth}
+ \lambda^4 V\lesssim r^{d-1}\mathcal E(H)
+       \lesssim_\eta r^{\kappa-\eta}\sqrt{yQ}.
+\end{equation}
+
+Cauchy--Schwarz and H\"older on \(X_0\) give \(Q^2\le xV\) and
+\(p^4\le x^3V\), respectively. Thus
+\[
+ \lambda^4 p^3 x^{-9/4}\le \lambda^4 V^{3/4}
+       \lesssim_\eta r^{\kappa-\eta} y^{1/2}x^{1/4}.
+\]
+Applying the argument to the transposed graph preserves \(p\) and gives the two bounds
+\begin{equation}\label{eq:symmetric}
+ \begin{aligned}
+   \lambda^4 p^3&\lesssim_\eta r^{\kappa-\eta}x^{5/2}y^{1/2},\\
+   (\lambda')^4 p^3&\lesssim_\eta r^{\kappa-\eta}y^{5/2}x^{1/2}.
+ \end{aligned}
+\end{equation}
+Multiplying gives \((\lambda\lambda')^4p^6\lesssim_\eta
+r^{2\kappa-2\eta}(xy)^3\). Taking a sixth root proves the second
+inequality of \eqref{eq:graph}, even with loss \(\eta/3\). The
+first follows from \(0\le\lambda\lambda'\le1\).
+\end{proof}
+
+\begin{corollary}\label{cor:bilinear}
+For \(U,V_1\ge0\) with \(\norm U_{L^2(\mu_A)},\norm{V_1}_{L^2(\mu_B)}\le1\),
+\begin{equation}\label{eq:bilinear}
+  \int U(a)V_1(b)P_{ab}P'_{ba}\dd\mu_A(a)\dd\mu_B(b)
+     \lesssim_\eta r^{\kappa/3-\eta}\qquad(\eta>0).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The part where either transform is below \(r^{10}\) contributes
+\(O(r^{10})\), since the two weights have \(L^1\) norms at most one.
+Each weight also has \(L^1\) mass at most \(2r^{10}\) outside
+\([r^{10},r^{-10}]\), by its second moment. Decompose the remaining
+ranges of the four factors into dyadic levels. If \(U,V_1\) have
+levels \([u,2u),[v,2v)\) on sets of masses \(x,y\), then
+\(u\sqrt{x},v\sqrt{y}\le1\). Restrict their product set to the
+graph on which \(P,P'\) lie in levels starting at
+\(\lambda,\lambda'\). Its integral is at most \(16uv\lambda\lambda'p\).
+The factor \(\sqrt{xy}\) in Lemma~\ref{lem:graph} cancels the cost
+of \(uv\). Use loss \(\eta/2\) there and sum the
+\(O(\log^4(2/r))\) choices.
+\end{proof}
+
+\section{The hyperbolic boundary operator}\label{sec:operator}
+
+We prove Theorem~\ref{thm:fup}. Fix \(1/2<\rho<1\), put \(w=Ch^\rho\)
+and take \(r\) dyadic with \(\sqrt h\le r<2\sqrt h\). Then
+\(r^2\lesssim w\) and \(w=o(r)\) as \(h\to0\). The first relation
+controls the rescaled densities and the second permits localization
+to intervals of length \(O(r)\).
+
+\subsection{Charts, nets and measures}
+
+By a finite partition of the support of \(\chi\) we can work with
+two separated small arcs in a common stereographic chart. In the
+coordinates \(x,x'\) the squared chordal distance is
+\[
+ \abs{y-y'}^2=\frac{4(x-x')^2}{(1+x^2)(1+(x')^2)} .
+\]
+After unitary multiplication on the two sides and absorption of
+smooth Jacobian factors into the amplitude, the kernel is
+\[
+ (2\pi h)^{-1/2} e^{\ii\Psi(x,x')/h} b_0(x,x'),
+ \qquad \Psi(x,x')=2\log\abs{x-x'} .
+\]
+The image of the neighborhood lies in a constant multiple of the
+coordinate \(w\)-neighborhood. Choose the arcs small enough that
+slightly larger open coordinate intervals still satisfy the separation
+condition of Section~\ref{sec:reciprocal}. Take the support projections
+compactly inside them. If one enlarged interval misses the limit set,
+the term vanishes for small \(h\).
+
+In each enlarged interval take a maximal \(r\)-separated net in the
+limit set, denoted by \(A\) or \(B\). Regularity persists under the
+chart on these patches. For \(r\le k\le\ell\le1\), a \(k\)-separated
+subset in an interval of length \(\ell\) has \(O((\ell/k)^d)\) points.
+In fact the disjoint balls of radius \(k/3\) about them each have
+mass \(\gtrsim k^d\), while their union has mass \(O(\ell^d)\).
+A maximal such subset gives \eqref{eq:cover}. Each enlarged interval
+meeting the limit set contains a fixed positive mass, so covering it
+by the \(r\)-balls about its net gives \(\gtrsim r^{-d}\) centers.
+The reverse inequality follows by packing. Uniform probability
+weights on each net therefore satisfy \(w_a,w_b\asymp r^d\).
+
+Assign points of the restricted output and input patches to nearest
+centers, breaking ties measurably, and call the resulting cells
+\(E_a,E'_b\). Their radii are \(O(r)\). The same packing argument
+at scale \(w\) covers the relevant part of the limit set near \(a\)
+by \(O((r/w)^d)\) intervals of length \(O(w)\). Hence
+\[
+  \abs{E_a}\lesssim r^d w^{1-d},\qquad
+  \abs{E'_b}\lesssim r^d w^{1-d}
+\]
+in Lebesgue measure. Set \(m_*=C_1 w^{1-d}\) with \(C_1\) large enough
+that these lengths are at most \(m_* w_a,m_* w_b\), respectively.
+
+Push \(\ind_{E_a}\dd x/(m_*w_a)\) forward by \(u=(x-a)/r\).
+The resulting subprobability is supported on a fixed bounded interval
+and has density at most
+\begin{equation}\label{eq:density}
+  \frac{r}{m_* w_a}\lesssim r^{1-d}w^{d-1}\lesssim r^{d-1}.
+\end{equation}
+Make it a probability \(\nu_a\) by distributing the missing mass
+uniformly on a disjoint fixed unit interval. Extend test functions
+by zero on the added interval. Do the same for \(\nu'_b\) with
+\(v=(x'-b)/r\).
+
+For a unit \(L^2\) output test \(F\), put
+\(F_a(u)=\sqrt{m_*}\,\overline{F(a+ru)}\) on the rescaled cell and
+zero elsewhere. Then
+\begin{equation}\label{eq:norm}
+  \sum_a w_a\norm{F_a}_{L^2(\nu_a)}^2
+    =\sum_a\int_{E_a}\abs{F(x)}^2\dd x\le1 .
+\end{equation}
+Equality holds if the unit test is supported on the assigned cells.
+Write \(F_a=U(a)f_a\), with \(U(a)=\norm{F_a}_{L^2(\nu_a)}\) and
+\(f_a\) a unit vector for \(U(a)>0\), zero otherwise. For the input
+test use the same construction without conjugation, obtaining
+\(V_1(b)f'_b\). The cell measures contribute \(m_*^2 w_aw_b\) to the
+bilinear form. The test normalizations reduce this to \(m_* w_aw_b\).
+
+\subsection{Linearization on a pair of cells}
+
+Taylor expansion gives
+\begin{equation}\label{eq:taylor}
+ \frac{\Psi(a+ru,b+rv)}{h}
+ =\frac{\Psi(a,b)}{h}
+   +\frac{c_0}{r}\big(\phi_a(b)u+\phi_b(a)v\big)
+   +R_{ab}(u,v),\qquad c_0=\frac{2r^2}{h}.
+\end{equation}
+In particular \(2\le c_0<8\). On a fixed box containing the
+rescaled cells the remainder and its first derivatives are
+\(O(r^2/h)\), and derivatives of order \(j\ge2\) are \(O_j(r^j/h)\).
+These bounds are uniform by the fixed separation of the patches.
+
+Multiply \(b_0(a+ru,b+rv)e^{\ii R_{ab}(u,v)}\) by a smooth cutoff
+equal to one on that box and supported inside a larger square of
+side \(L\). Periodize on the larger square and write its Fourier
+series as
+\[
+ \sum_{j,k\in\mathbb Z} c_{jk}(a,b)
+                  e^{2\pi\ii ju/L} e^{2\pi\ii kv/L},\qquad
+ \sup_{a,b}\abs{c_{jk}(a,b)}\lesssim_N(1+\abs j+\abs k)^{-N}
+\]
+for every \(N\), by integration by parts. For fixed \(j,k\) multiply
+\(f_a\) by the first mode and \(f'_b\) by the second. Each modified
+function still depends on its own center alone. The integrals of
+the two linear phases in \eqref{eq:taylor} now have absolute values
+\(P^{(j)}_{ab}\) and \((P')^{(k)}_{ba}\) of the form
+\eqref{eq:transforms}.
+
+Only after these integrations do we take absolute values in the sum
+over center pairs. Apart from \((2\pi h)^{-1/2}m_*\), the contribution
+for \(j,k\) is bounded by
+\[
+ \sup_{a,b}\abs{c_{jk}(a,b)}
+ \sum_{a,b} w_a w_b\,U(a)V_1(b)P^{(j)}_{ab}(P')^{(k)}_{ba}.
+\]
+Equations \eqref{eq:density} and \eqref{eq:norm} allow us to apply
+Corollary~\ref{cor:bilinear} uniformly in \(j,k\). Summing the
+coefficients with \(N>2\) and then the finitely many patches yields
+\begin{align}
+ \big\|\ind_{\Lambda(w)}\Bop(h)\ind_{\Lambda(w)}\big\|_{2\to2}
+ &\lesssim_\eta h^{-1/2} w^{1-d} r^{\kappa/3-\eta} \notag\\
+ &\lesssim_\eta h^{1/2-d+\kappa/6-(1-\rho)(1-d)-\eta/2}.
+ \label{eq:finalnorm}
+\end{align}
+Since
+\[
+ \frac12-d+\frac{\kappa}{6}
+     =\frac12-d+\frac16\left(\frac{5d}{2}-1\right)
+     =\frac{4-7d}{12},
+\]
+we may first take \(\eta>0\) small and then \(\rho<1\) close enough
+to one that \((1-\rho)(1-d)+\eta/2<\eps\). These choices are
+independent of \(C\) and \(\chi\). Enlarging the implicit constant
+on compact subintervals of \(0<h\le1\) proves Theorem~\ref{thm:fup}.
+
+\section{Limits of the estimate}\label{sec:limits}
+
+At half dimension the energy exponent is \(3/4\), the density
+costs \(1/2\), and the graph estimate gains \(1/12\) in \(r\).
+Since \(r\asymp\sqrt h\), this is the gain \(1/24\) in \(h\).
+The distance of the resulting upper bound from the conjectured
+abscissa is
+\[
+       \frac{7\delta+2}{12}-\frac{\delta}{2}
+          =\frac{\delta+2}{12}.
+\]
+
+\paragraph{Loss of cancellation.}
+For the full graph, the reciprocal pair distribution at each pin
+is a probability in a bounded interval. Partitioning into \(O(1/r)\)
+bins of width at most \(C_0r\) and applying Cauchy--Schwarz shows
+that its energy is at least \(c r\). Even if one could replace
+\(3d/2\) in \eqref{eq:energy} by \(1\) at \(d=1/2\), keeping all
+other steps unchanged would give an exponent of only
+\((1-1/2)/6=1/12\) in \(h\). In particular the reduction to absolute
+values discards the phases \(e^{\ii\Psi(a,b)/h}\) between distinct
+center pairs.
+
+\paragraph{Exclusion and recurrence.}
+The operator method also has a natural upper limit on its exponent
+\cite[(5.5)]{DZ}. Choose a cutoff equal to one between small disjoint
+arcs about two limit points. Take a normalized indicator of an input
+interval of length \(ch\) about the first point. For small fixed \(c\)
+the input phase varies by less than \(\pi/3\) after division by \(h\),
+uniformly on the second arc. The output modulus there is bounded
+below by a positive constant. Regularity gives at least a constant
+times \(h^{1-d}\) in length of \(\Lambda(h)\) in this arc, by packing.
+The restricted norm is therefore \(\gtrsim h^{(1-d)/2}\).
+This is precisely the exponent corresponding to \(a_X=d/2\).
+A lower bound for the norm does not yield a sequence of resonances.
+For comparison, the lower bound of Jakobson and Naud
+\cite[Theorem~1.2]{JN} gives \(a_X\ge\delta(1-2\delta)/2\), hence
+\(a_X\ge0\) at half dimension. Theorem~\ref{thm:edge} leaves recurrence
+near the conjectured line unresolved.
+
+\section*{Author contributions and AI disclosure}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begingroup
+\small
+\begin{thebibliography}{OWY26}
+\raggedright
+\setlength{\itemsep}{.35em}
+\setlength{\parsep}{0pt}
+
+\bibitem[BD18]{BD}
+J.~Bourgain and S.~Dyatlov,
+\href{https://doi.org/10.4007/annals.2018.187.3.5}{\emph{Spectral gaps
+without the pressure condition}},
+Ann. of Math. (2) \textbf{187} (2018), no.~3, 825--867.
+
+\bibitem[CD26]{CD}
+A.~Cohen and S.~Dyatlov,
+\emph{A \(1/40\) spectral gap for surfaces with \(\delta=1/2\)},
+\href{https://arxiv.org/abs/2609.30261v2}{arXiv:2609.30261v2},
+18 December 2026.
+
+\bibitem[DZ16]{DZ}
+S.~Dyatlov and J.~Zahl,
+\href{https://doi.org/10.1007/s00039-016-0378-3}{\emph{Spectral gaps,
+additive energy, and a fractal uncertainty principle}},
+Geom. Funct. Anal. \textbf{26} (2016), no.~4, 1011--1094.
+
+\bibitem[JN12]{JN}
+D.~Jakobson and F.~Naud,
+\href{https://doi.org/10.1007/s00039-012-0154-y}{\emph{On the critical
+line of convex co-compact hyperbolic surfaces}},
+Geom. Funct. Anal. \textbf{22} (2012), no.~2, 352--368.
+
+\bibitem[Nau05]{Naud}
+F.~Naud,
+\href{https://doi.org/10.1016/j.ansens.2004.11.002}{\emph{Expanding
+maps on Cantor sets and analytic continuation of zeta functions}},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{38} (2005), no.~1, 116--153.
+
+\bibitem[OWY26]{OWY}
+W.~O'Regan, S.~Wu and G.~Yi,
+\emph{Two-ends Furstenberg inequality for transversal families and
+applications to Fourier decay},
+\href{https://arxiv.org/abs/2607.08461}{arXiv:2607.08461} (2026).
+
+\bibitem[RW23]{RW}
+K.~Ren and H.~Wang,
+\emph{Furstenberg sets estimate in the plane},
+\href{https://arxiv.org/abs/2308.08819v2}{arXiv:2308.08819v2}
+(2023).
+
+\bibitem[Sul79]{Sul}
+D.~Sullivan,
+\href{https://doi.org/10.1007/BF02684773}{\emph{The density at infinity
+of a discrete group of hyperbolic motions}},
+Inst. Hautes \'Etudes Sci. Publ. Math. \textbf{50} (1979), 171--202.
+
+\bibitem[WW26]{WW}
+H.~Wang and S.~Wu,
+\href{https://doi.org/10.1007/s00208-026-03520-7}{\emph{Two-ends
+Furstenberg estimates in the plane}},
+Math. Ann. \textbf{395} (2026), no.~4, Paper No.~91, 31~pp.
+
+\end{thebibliography}
+\endgroup
+\end{document}

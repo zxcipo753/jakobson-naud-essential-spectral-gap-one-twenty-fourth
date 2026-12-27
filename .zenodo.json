@@ -1,0 +1,26 @@
+{
+  "title": "Restricted reciprocal moments and spectral gaps for hyperbolic surfaces",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-28",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "For a convex cocompact hyperbolic surface X with limit set dimension δ strictly between 2/5 and 4/7, we prove that the high-frequency resonance abscissa satisfies a_X ≤ (7δ + 2)/12. At δ = 1/2 this gives a supremal essential spectral gap of at least 1/24. The proof uses a weighted planar incidence estimate and a restricted fourth moment for sums of reciprocals to establish a fractal uncertainty principle for the hyperbolic boundary operator. The result allows arbitrarily small positive losses and leaves the endpoint line and the Jakobson–Naud conjecture open.",
+  "keywords": [
+    "hyperbolic surfaces",
+    "scattering resonances",
+    "essential spectral gaps",
+    "fractal uncertainty principle",
+    "Furstenberg sets"
+  ],
+  "language": "eng"
+}
