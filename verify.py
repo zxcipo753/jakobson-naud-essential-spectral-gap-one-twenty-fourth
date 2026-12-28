@@ -1,4 +1,4 @@
-"""Finite arithmetic checks for restricted reciprocal moments and spectral gaps.
+"""Finite checks for essential spectral gaps for convex cocompact surfaces.
 
 Only the Python standard library is required. The spectral theorem is analytic.
 The independent word and trace calculations below use integer and rational bounds.
@@ -268,14 +268,37 @@ def analytic_checks():
             assert (gain == 0) == (d == Q(2, 5))
             assert (beta == 0) == (d == Q(4, 7))
             assert min(gain, beta) >= 0
-        for rho in (Q(2, 3), Q(9, 10), Q(1)):
-            assert -Q(1, 2) + rho * (1 - d) + gain / 6 == beta - (1 - rho) * (1 - d)
+        # Exponents at w_i = h^rho_i. Keep the two density factors.
+        powers = (Q(1, 2), Q(2, 3), Q(9, 10), Q(1))
+        for s1, s2 in product(powers, repeat=2):
+            mass = (s1 + s2) * (1 - d) / 2
+            density = (2 - s1 - s2) * (1 - d)
+            exponent = -Q(1, 2) + mass + density / 6 + gain / 6
+            assert exponent == beta - density / 3
+            assert exponent >= beta - density / 2
         if d == Q(1, 2):
             assert beta == Q(1, 24) > Q(1, 40) > Q(1, 64)
             assert beta - Q(1, 64) == Q(5, 192) and beta - Q(1, 40) == Q(1, 60)
             assert d / 2 < Q(1, 2) - beta == Q(11, 24)
         for s in (Q(0), d / 2, d):
             assert (3 * s + 2 * d) / 2 <= min(s + 2 * d, s + 1)
+    # Both branches of the incidence exponent and the frequency average.
+    grid = [Q(i, 60) for i in range(1, 60)]
+    for d in grid:
+        tau = min(d, 1 - d / 2)
+        assert d <= min(2 * tau, 2 - 2 * tau)
+        assert tau + d / 2 == min(3 * d / 2, 1)
+        for s in (d / 3, d / 2, d):
+            assert min(2 * tau, (s + 2 * tau) / 2, 1) == tau + s / 2
+        # Normalized fourth moment, length factors, division by HS squared.
+        moment = -d + 4 * d - 2
+        assert moment == 3 * d - 2 and moment - (2 * d - 1) == d - 1
+        if d == Q(1, 2):
+            assert moment / 4 == -Q(1, 8)
+        for e in grid:
+            largest_shell = max(-d, -d - (e - d))
+            assert largest_shell == -min(d, e)
+            assert largest_shell + d + e - 1 == max(d, e) - 1
     # Substitute V >= p^4/x^3 in the bound for V^(3/4).
     xpower = Q(1, 4) + 3 * Q(3, 4)
     assert xpower == Q(5, 2) and xpower + Q(1, 2) == 3
@@ -335,6 +358,34 @@ def analytic_checks():
             )
         assert coeff == [1] + [0] * (n - 1) + [-1] + [0] * n
     print("Rational exponent identities passed. No spectral assertion tested.")
+
+
+def selection_checks():
+    """Small tests of cumulative rounding and of maximizing a slope interval."""
+    # Normalized masses in quarters. An integer is counted at the left end.
+    for lengths in product(range(5), repeat=5):
+        ends = [0]
+        for length in lengths:
+            ends.append(ends[-1] + length)
+        kept = [sum(k % 4 == 0 for k in range(a, b))
+                for a, b in zip(ends, ends[1:])]
+        assert max(kept) <= 1 and 4 * sum(kept) >= ends[-1]
+        for i in range(5):
+            for j in range(i + 1, 6):
+                assert abs(4 * sum(kept[i:j]) - (ends[j] - ends[i])) < 4
+    # With zeta = 1/2 compare squared scores to avoid numerical roots.
+    for mask in range(1, 1 << 8):
+        cells = [(i, i + width) for width in (1, 2, 4, 8)
+                 for i in range(0, 8, width)]
+        def count(i, j):
+            return sum((mask >> k) & 1 for k in range(i, j))
+        left, right = max(cells, key=lambda ij: Q(count(*ij) ** 2, ij[1] - ij[0]))
+        m, width = count(left, right), right - left
+        assert 8 * m * m >= count(0, 8) ** 2 * width
+        for i, j in cells:
+            if left <= i and j <= right:
+                assert count(i, j) ** 2 * width <= m * m * (j - i)
+    print("Cumulative rounding: 3125 cases. Slope selections: 255 cases.")
 
 
 def row_moments(rows, row_weights, column_weights):
@@ -408,11 +459,56 @@ def graph_checks():
     print("Three-by-three graphs: 512. Graph and threshold combinations:", tested)
 
 
+def phase_checks():
+    # Scaling the two neighborhoods and interpolating the estimates in Appendix C.
+    tested = 0
+    for d in [Q(i, 420) for i in range(168, 241)]:
+        beta = (4 - 7*d) / 12
+        for m in range(1, 13):
+            weight = Q(6, 2*m + 5)
+            strip = -beta + (1-d)/3 - (m+1)*d/6
+            assert strip == -(2*m-1)*d/12
+            assert weight*strip + (1-weight)*d/2 == 0
+            beta_m = Q(1, 2) - d + (5*d-2)/(2*(2*m+5))
+            gamma_m = (1-d)*(Q(1, 2) - Q(1, 2*m+5))
+            assert weight*beta + (1-weight)*(Q(1, 2)-d) == beta_m
+            assert weight*(1-d)/3 + (1-weight)*(1-d)/2 == gamma_m
+            assert d/4 - (1-d)/(2*(2*m+5)) >= beta_m - (Q(1, 2)-d)
+            if d >= Q(1, 2):
+                assert beta_m <= gamma_m/4
+            if d == Q(1, 2):
+                assert beta_m == Q(1, 4*(2*m+5))
+            tested += 1
+    # Check the exact line equation in both orders for xy + x^2 y^3.
+    values = [Q(j, 64) for j in range(-5, 6)]
+    pairs = 0
+    for power, other in ((2, 3), (3, 2)):
+        for a, b, c in product(values, repeat=3):
+            if b*c <= 0 or b == c or not a:
+                continue
+            o = min(b, c)
+            v = (b+c)/2-o
+            D = abs(b-c)
+            factor = power*a**(power-1)
+            slope = other*o**(other-1)
+            scale = D*max(abs(b), abs(c))**(other-2)
+            z = ((b**other+c**other)/2-o**other-slope*v)/scale
+            theta = -factor*scale/(1+factor*slope)
+            def phi(x):
+                return x + factor*x**other
+            e = ((phi(b)+phi(c))/2-phi(o))/(1+factor*slope)
+            assert v == theta*z+e
+            pairs += 1
+    print("Finite-order exponents:", tested, "Polynomial phase identities:", pairs)
+
+
 def main():
     if not __debug__:
         raise SystemExit("Assertions must be enabled. Run Python without -O or -OO.")
     analytic_checks()
+    selection_checks()
     graph_checks()
+    phase_checks()
     cone_certificate()
     traces = Counter()
     primitive = {}

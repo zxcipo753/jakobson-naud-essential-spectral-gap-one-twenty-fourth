@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the preprint listed under preferred-citation when using this work."
-title: &title "Restricted reciprocal moments and spectral gaps for hyperbolic surfaces"
+title: &title "Essential spectral gaps for convex cocompact hyperbolic surfaces with 2/5 < δ < 4/7"
 type: software
 authors: &authors
   - family-names: Wu
@@ -14,14 +14,16 @@ contact:
   - family-names: Peng
     given-names: Qian
     email: qianpeng@student.unimelb.edu.au
-version: 1.0.0
+version: 1.1.0
 date-released: "2026-12-28"
+repository-code: "https://github.com/zxcipo753/jakobson-naud-essential-spectral-gap-one-twenty-fourth"
 keywords:
   - hyperbolic surfaces
   - scattering resonances
   - essential spectral gaps
   - fractal uncertainty principle
   - Furstenberg sets
+  - Schatten norms
 preferred-citation:
   type: unpublished
   status: preprint
@@ -30,5 +32,5 @@ preferred-citation:
   year: 2026
   month: 12
   date-published: "2026-12-28"
-  version: 1.0.0
+  version: 1.1.0
   notes: "Preprint"

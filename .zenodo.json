@@ -1,9 +1,9 @@
 {
-  "title": "Restricted reciprocal moments and spectral gaps for hyperbolic surfaces",
+  "title": "Essential spectral gaps for convex cocompact hyperbolic surfaces with 2/5 < δ < 4/7",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-28",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -14,13 +14,14 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "description": "For a convex cocompact hyperbolic surface X with limit set dimension δ strictly between 2/5 and 4/7, we prove that the high-frequency resonance abscissa satisfies a_X ≤ (7δ + 2)/12. At δ = 1/2 this gives a supremal essential spectral gap of at least 1/24. The proof uses a weighted planar incidence estimate and a restricted fourth moment for sums of reciprocals to establish a fractal uncertainty principle for the hyperbolic boundary operator. The result allows arbitrarily small positive losses and leaves the endpoint line and the Jakobson–Naud conjecture open.",
+  "description": "For every convex cocompact hyperbolic surface whose limit set has dimension 2/5 < δ < 4/7, only finitely many resonances satisfy Re s > (7δ + 2)/12 + ε for each ε > 0. At δ = 1/2 this gives every essential spectral gap strictly below 1/24. A restricted fourth moment for reciprocal frequencies yields a fractal uncertainty principle for two sets with upper covering bounds and independently varying neighborhood widths. For a δ-regular set and a cutoff nonzero at some pair of its points, the fourth Schatten moment of the boundary operator restricted to neighborhoods of width 1/t has mean comparable to T^(3δ − 2) log T over T ≤ t ≤ 2T. A separate extension to nonlinear phases uses the incidence theorem of O'Regan, Wu and Yi. A line argument gives a quantitative estimate for phases xy + f(x)g(y) with a nonvanishing mixed derivative and only finitely many zeros of finite order in the second derivatives of the factors. Cantor sets show that the dependence of the exponent on the order of vanishing is sharp up to a constant factor at half dimension. A companion Lean 4 archive covering the finite incidence, reciprocal-coordinate, energy, graph, and exponent-conversion steps is included.",
   "keywords": [
     "hyperbolic surfaces",
     "scattering resonances",
     "essential spectral gaps",
     "fractal uncertainty principle",
-    "Furstenberg sets"
+    "Furstenberg sets",
+    "Schatten norms"
   ],
   "language": "eng"
 }
